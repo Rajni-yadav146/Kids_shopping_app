@@ -1,0 +1,88 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="puzzleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E65100;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#puzzleGrad)" rx="20"/>
+  
+  <!-- Main puzzle pieces -->
+  <g transform="translate(80, 80)">
+    <!-- Puzzle piece 1 (top-left) -->
+    <path d="M0 0 L80 0 Q85 0 85 10 Q95 10 95 20 Q85 20 85 30 Q80 30 80 40 L40 40 Q40 45 30 45 Q20 45 20 35 Q30 35 30 30 Q30 25 25 25 Q20 25 20 20 Q25 20 25 15 Q30 15 30 10 L0 10 Z" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+    
+    <!-- Puzzle piece 2 (top-right) -->
+    <path d="M85 0 L160 0 L160 40 L120 40 Q120 50 110 50 Q100 50 100 40 L85 40 Q85 35 95 35 Q105 35 105 25 Q95 25 95 15 Q85 15 85 10 Q85 5 85 0 Z" fill="#2196F3" stroke="#1565C0" stroke-width="2"/>
+    
+    <!-- Puzzle piece 3 (bottom-left) -->
+    <path d="M0 40 L40 40 Q50 40 50 50 Q50 60 40 60 Q30 60 30 50 Q20 50 20 40 L80 40 L80 120 L0 120 Z" fill="#E91E63" stroke="#AD1457" stroke-width="2"/>
+    
+    <!-- Puzzle piece 4 (bottom-right) -->
+    <path d="M85 40 L100 40 Q100 50 110 50 Q120 50 120 40 L160 40 L160 120 L85 120 L85 80 Q75 80 75 70 Q75 60 85 60 Z" fill="#9C27B0" stroke="#6A1B9A" stroke-width="2"/>
+  </g>
+  
+  <!-- Numbers and math symbols on pieces -->
+  <g transform="translate(110, 120)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="bold">7</text>
+  </g>
+  
+  <g transform="translate(190, 120)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="bold">+</text>
+  </g>
+  
+  <g transform="translate(110, 180)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="bold">5</text>
+  </g>
+  
+  <g transform="translate(190, 180)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="bold">=</text>
+  </g>
+  
+  <!-- Scattered puzzle pieces -->
+  <g transform="translate(50, 50)">
+    <!-- Small piece -->
+    <path d="M0 0 L20 0 Q25 0 25 10 L25 20 L0 20 Q0 15 10 15 Q10 5 0 5 Z" fill="#FF5722" stroke="#D84315" stroke-width="1"/>
+    <text x="12" y="15" font-family="Arial, sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="bold">3</text>
+  </g>
+  
+  <g transform="translate(320, 60)">
+    <!-- Small piece -->
+    <path d="M0 0 L25 0 L25 25 L15 25 Q15 35 5 35 Q-5 35 -5 25 Q5 25 5 15 Q5 5 0 5 Z" fill="#607D8B" stroke="#37474F" stroke-width="1"/>
+    <text x="12" y="17" font-family="Arial, sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="bold">×</text>
+  </g>
+  
+  <g transform="translate(300, 220)">
+    <!-- Small piece -->
+    <path d="M0 0 L30 0 L30 15 Q40 15 40 25 Q30 25 30 35 L0 35 L0 20 Q-10 20 -10 10 Q0 10 0 0 Z" fill="#795548" stroke="#5D4037" stroke-width="1"/>
+    <text x="15" y="22" font-family="Arial, sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="bold">12</text>
+  </g>
+  
+  <!-- Logic symbols -->
+  <g transform="translate(50, 220)">
+    <circle cx="0" cy="0" r="15" fill="#FFC107" stroke="#FF8F00" stroke-width="2"/>
+    <text x="0" y="6" font-family="Arial, sans-serif" font-size="14" fill="black" text-anchor="middle" font-weight="bold">?</text>
+  </g>
+  
+  <!-- Brain icon -->
+  <g transform="translate(280, 120)">
+    <path d="M0 10 Q0 0 10 0 Q20 0 25 5 Q30 0 40 0 Q50 0 50 10 Q50 15 45 20 Q50 25 50 35 Q50 45 40 45 Q35 45 30 40 Q25 45 20 45 Q10 45 10 35 Q10 30 5 25 Q0 20 0 10" fill="#E91E63" stroke="#AD1457" stroke-width="2"/>
+    <!-- Brain folds -->
+    <path d="M10 15 Q20 10 30 15 Q35 20 25 25 Q15 30 10 25" stroke="#AD1457" stroke-width="1" fill="none"/>
+    <path d="M20 25 Q30 20 40 25 Q35 35 25 35 Q20 30 20 25" stroke="#AD1457" stroke-width="1" fill="none"/>
+  </g>
+  
+  <!-- Gears -->
+  <g transform="translate(60, 160)">
+    <circle cx="0" cy="0" r="8" fill="#607D8B"/>
+    <circle cx="0" cy="0" r="4" fill="#37474F"/>
+    <!-- Gear teeth -->
+    <rect x="-1" y="-10" width="2" height="4" fill="#607D8B"/>
+    <rect x="-10" y="-1" width="4" height="2" fill="#607D8B"/>
+    <rect x="-1" y="6" width="2" height="4" fill="#607D8B"/>
+    <rect x="6" y="-1" width="4" height="2" fill="#607D8B"/>
+  </g>
+  
+  <!-- Title -->
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="18" fill="white" text-anchor="middle" font-weight="bold">Puzzle Master Collection</text>
+</svg>

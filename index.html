@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn & Shop Kids - Educational Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css?v=8.0">
+    <!-- Force reload CSS by adding version parameter -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Notification System -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <!-- Floating background elements -->
+        <div class="floating-element" style="top: 10%; left: 10%; font-size: 3rem;">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="floating-element" style="top: 20%; right: 15%; font-size: 2.5rem;">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="floating-element" style="bottom: 15%; left: 20%; font-size: 2rem;">
+            <i class="fas fa-gift"></i>
+        </div>
+        <div class="floating-element" style="top: 60%; right: 25%; font-size: 3.5rem;">
+            <i class="fas fa-rocket"></i>
+        </div>
+        <div class="floating-element" style="bottom: 25%; right: 10%; font-size: 2.8rem;">
+            <i class="fas fa-trophy"></i>
+        </div>
+
+        <div class="splash-container">
+            <div class="logo-section">
+                <h1><i class="fas fa-graduation-cap"></i> Learn & Shop Kids</h1>
+                <p>Where Learning Meets Fun Shopping! 🌟</p>
+            </div>
+            
+            <div class="user-selection">
+                <button class="user-type-btn" onclick="showParentLogin()">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Parent/Admin Login</span>
+                </button>
+                <button class="user-type-btn" onclick="showKidLogin()">
+                    <i class="fas fa-child"></i>
+                    <span>Kids Login</span>
+                </button>
+                <!-- Debug button - temporary -->
+                <button class="user-type-btn" onclick="testKidsHome()" style="background: #28a745; margin-top: 1rem;">
+                    <i class="fas fa-bug"></i>
+                    <span>Test Kids Zone (Debug)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parent Login Screen -->
+    <div id="parent-login" class="screen parent-screen">
+        <div class="login-container">
+            <button class="back-btn" onclick="showSplash()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            
+            <h2><i class="fas fa-shield-alt"></i> Parent/Admin Login</h2>
+            <p>Secure access to manage your children's learning journey</p>
+            
+            <form onsubmit="return loginParent(event)" class="login-form">
+                <div class="form-group">
+                    <label for="parent-username">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" id="parent-username" placeholder="Enter username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="parent-password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="parent-password" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <p class="demo-credentials">
+                <strong>Demo:</strong> admin / admin123
+            </p>
+        </div>
+    </div>
+
+    <!-- Kids Login Screen -->
+    <div id="kid-login" class="screen">
+        <div class="kids-login-container">
+            <button class="back-btn" onclick="showSplash()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            
+            <h2><i class="fas fa-child"></i> Kids Login</h2>
+            <p>Choose your avatar and enter your special PIN! 🌟</p>
+            
+            <div class="avatar-selection">
+                <h3>Choose Your Avatar:</h3>
+                <div class="avatar-grid">
+                    <div class="avatar-option" onclick="selectAvatar(this, 'Alex')">
+                        <div class="avatar-emoji">👦</div>
+                        <span>Alex</span>
+                    </div>
+                    <div class="avatar-option" onclick="selectAvatar(this, 'Emma')">
+                        <div class="avatar-emoji">👧</div>
+                        <span>Emma</span>
+                    </div>
+                    <div class="avatar-option" onclick="selectAvatar(this, 'Sam')">
+                        <div class="avatar-emoji">🧒</div>
+                        <span>Sam</span>
+                    </div>
+                    <div class="avatar-option" onclick="selectAvatar(this, 'Zoe')">
+                        <div class="avatar-emoji">👶</div>
+                        <span>Zoe</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form onsubmit="return loginKid(event)" class="login-form">
+                <div class="form-group">
+                    <label for="kid-pin">
+                        <i class="fas fa-key"></i> Enter Your PIN
+                    </label>
+                    <input type="password" id="kid-pin" placeholder="••••" maxlength="4" required>
+                </div>
+                
+                <button type="submit" class="login-btn kids-btn">
+                    <i class="fas fa-rocket"></i> Let's Learn!
+                </button>
+            </form>
+            
+            <p class="demo-credentials">
+                <strong>Try:</strong> 1234, 5678, 9999, or 0000
+            </p>
+        </div>
+    </div>
+
+    <!-- Parent Dashboard -->
+    <div id="parent-dashboard" class="screen parent-screen">
+        <div class="parent-header">
+            <div class="parent-logo">
+                <h1><i class="fas fa-tachometer-alt"></i> Parent Dashboard</h1>
+            </div>
+            <div class="parent-actions">
+                <button onclick="generateReport()"><i class="fas fa-chart-line"></i> Generate Report</button>
+                <button onclick="exportData()"><i class="fas fa-download"></i> Export Data</button>
+                <button onclick="openSettings()"><i class="fas fa-cog"></i> Settings</button>
+                <button onclick="showSplash()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Overview Stats -->
+            <div class="dashboard-section">
+                <h2><i class="fas fa-chart-bar"></i> Learning Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-info">
+                            <h3 id="total-points-earned">0</h3>
+                            <p>Total Points Earned</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-info">
+                            <h3 id="activities-completed">0</h3>
+                            <p>Activities Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-percentage"></i>
+                        <div class="stat-info">
+                            <h3 id="average-score">0%</h3>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <div class="stat-info">
+                            <h3 id="streak-days">0</h3>
+                            <p>Learning Streak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Children Overview -->
+            <div class="dashboard-section">
+                <h2><i class="fas fa-users"></i> Children Progress</h2>
+                <div id="children-overview" class="dashboard-cards">
+                    <!-- Children cards will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Recent Purchases -->
+            <div class="dashboard-section">
+                <h2><i class="fas fa-shopping-cart"></i> Recent Purchases</h2>
+                <div id="recent-purchases" class="purchases-list">
+                    <!-- Recent purchases will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Wishlist Requests -->
+            <div class="dashboard-section">
+                <h2><i class="fas fa-heart"></i> Wishlist Requests</h2>
+                <div id="wishlist-requests" class="wishlist-list">
+                    <!-- Wishlist requests will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kids Home Screen - New Cartoonish Welcome Screen -->
+    <div id="kids-home" class="screen">
+        <div class="kids-home-header">
+            <div class="welcome-message">
+                <h1>🌟 Welcome to Kids Zone! 🌟</h1>
+                <p>Hey <span id="home-kid-name">there</span>! Choose your adventure! 🚀</p>
+            </div>
+            <div class="home-actions">
+                <div class="points-display-home">
+                    <i class="fas fa-star"></i>
+                    <span id="home-points-count">0</span> Points
+                </div>
+                <button onclick="showSplash()" class="home-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="categories-container">
+            <h2>🎯 Choose Your Adventure!</h2>
+            <div class="categories-grid">
+                <div class="category-card shop-card" onclick="showKidsSection('shop')">
+                    <div class="category-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Learning Shop</h3>
+                    <p>Buy amazing learning tools! 🛒</p>
+                    <div class="category-emoji">🛍️</div>
+                </div>
+
+                <div class="category-card learning-card" onclick="showKidsSection('learning')">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Learn Zone</h3>
+                    <p>Fun activities & quizzes! 📚</p>
+                    <div class="category-emoji">🧠</div>
+                </div>
+
+                <div class="category-card wishlist-card" onclick="showKidsSection('wishlist')">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>My Wishlist</h3>
+                    <p>Things I want! ❤️</p>
+                    <div class="category-emoji">💝</div>
+                </div>
+
+                <div class="category-card rewards-card" onclick="showKidsSection('rewards')">
+                    <div class="category-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Rewards</h3>
+                    <p>See your achievements! 🏆</p>
+                    <div class="category-emoji">🎁</div>
+                </div>
+
+                <div class="category-card cart-card" onclick="showKidsSection('cart')">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Shopping Cart</h3>
+                    <p>Ready to buy! 🛒</p>
+                    <div class="category-emoji">🛒</div>
+                </div>
+
+                <div class="category-card games-card" onclick="generateFunFact()">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Fun Games</h3>
+                    <p>Play & learn! 🎮</p>
+                    <div class="category-emoji">🎯</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3>🚀 Quick Actions</h3>
+            <div class="quick-buttons">
+                <button class="quick-btn points-btn" onclick="showPointsConverter()">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Convert Points</span>
+                    <div class="quick-emoji">💰</div>
+                </button>
+                <button class="quick-btn fact-btn" onclick="generateFunFact()">
+                    <i class="fas fa-surprise"></i>
+                    <span>Fun Fact</span>
+                    <div class="quick-emoji">🤯</div>
+                </button>
+                <button class="quick-btn challenge-btn" onclick="startDailyChallenge()">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Daily Challenge</span>
+                    <div class="quick-emoji">⚡</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kids Dashboard -->
+    <div id="kids-dashboard" class="screen">
+        <!-- Header -->
+        <div class="kids-header">
+            <div class="kids-logo">
+                <h1><i class="fas fa-child"></i> Hey <span id="kid-name">there</span>!</h1>
+                <div class="points-display">
+                    <i class="fas fa-star"></i>
+                    <span id="points-count">0</span> Learning Points
+                </div>
+            </div>
+            <div class="kids-actions">
+                <div class="budget-display">
+                    <i class="fas fa-rupee-sign"></i>
+                    Budget: ₹<span id="budget-amount">1000</span>
+                </div>
+                <button onclick="showPointsConverter()" class="convert-btn">
+                    <i class="fas fa-exchange-alt"></i> Convert Points
+                </button>
+                <button onclick="showSplash()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="kids-nav">
+            <div class="nav-tab home-tab" onclick="showKidsHome()">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-tab active" onclick="showKidsSection('shop')">
+                <i class="fas fa-store"></i>
+                <span>Shop</span>
+            </div>
+            <div class="nav-tab" onclick="showKidsSection('learning')">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Learning</span>
+            </div>
+            <div class="nav-tab" onclick="showKidsSection('cart')">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Cart</span>
+                <div class="cart-info">
+                    <i class="fas fa-shopping-cart"></i>
+                    Cart: ₹0 (0 items)
+                </div>
+            </div>
+            <div class="nav-tab" onclick="showKidsSection('wishlist')">
+                <i class="fas fa-heart"></i>
+                <span>Wishlist</span>
+            </div>
+            <div class="nav-tab" onclick="showKidsSection('rewards')">
+                <i class="fas fa-gift"></i>
+                <span>Rewards</span>
+                <div class="notifications-badge" style="display: none;">0</div>
+            </div>
+        </div>
+
+        <!-- Shop Section -->
+        <div id="kids-shop-section" class="kids-section active">
+            <div class="section-header">
+                <h2><i class="fas fa-store"></i> Learning Shop</h2>
+                <div class="shop-info">
+                    <div class="cart-summary">
+                        Cart Total: ₹<span id="cart-total">0</span> | Items: <span id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-layout">
+                <!-- Product Filters - Vertical Sidebar -->
+                <div class="filter-sidebar">
+                    <div class="filter-section">
+                        <h3><i class="fas fa-filter"></i> Categories</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterProducts('all')">
+                                <i class="fas fa-th"></i> All Items
+                            </button>
+                            <button class="filter-btn" onclick="filterProducts('books')">
+                                <i class="fas fa-book"></i> Books
+                            </button>
+                            <button class="filter-btn" onclick="filterProducts('toys')">
+                                <i class="fas fa-robot"></i> Toys
+                            </button>
+                            <button class="filter-btn" onclick="filterProducts('games')">
+                                <i class="fas fa-gamepad"></i> Games
+                            </button>
+                            <button class="filter-btn" onclick="filterProducts('art')">
+                                <i class="fas fa-palette"></i> Art
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-container">
+                    <div id="products-grid" class="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Section -->
+        <div id="kids-learning-section" class="kids-section">
+            <div class="section-header">
+                <h2><i class="fas fa-graduation-cap"></i> Learning Activities</h2>
+                <p>Answer questions to test your knowledge! 🌟</p>
+            </div>
+
+            <div class="learning-grid">
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Math Challenge</h3>
+                    <div class="question-section">
+                        <p class="question">What is 15 + 27?</p>
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, false)">40</button>
+                            <button class="option-btn" onclick="checkAnswer(this, true)">42</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">45</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">38</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Science Explorer</h3>
+                    <div class="question-section">
+                        <p class="question">What planet is known as the "Red Planet"?</p>
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Venus</button>
+                            <button class="option-btn" onclick="checkAnswer(this, true)">Mars</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Jupiter</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Saturn</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Word Wizard</h3>
+                    <div class="question-section">
+                        <p class="question">Which word means "very big"?</p>
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Tiny</button>
+                            <button class="option-btn" onclick="checkAnswer(this, true)">Enormous</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Small</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Medium</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>World Explorer</h3>
+                    <div class="question-section">
+                        <p class="question">What is the capital of France?</p>
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, false)">London</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Berlin</button>
+                            <button class="option-btn" onclick="checkAnswer(this, true)">Paris</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">Rome</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Logic Puzzles</h3>
+                    <div class="question-section">
+                        <p class="question">If you have 3 apples and give away 1, how many do you have?</p>
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, false)">1</button>
+                            <button class="option-btn" onclick="checkAnswer(this, true)">2</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">3</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">4</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>General Knowledge</h3>
+                    <div class="question-section">
+                        <p class="question">How many colors are in a rainbow?</p>
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, false)">5</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">6</button>
+                            <button class="option-btn" onclick="checkAnswer(this, true)">7</button>
+                            <button class="option-btn" onclick="checkAnswer(this, false)">8</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fun Activities -->
+            <div class="fun-section">
+                <h3><i class="fas fa-magic"></i> Fun Activities</h3>
+                <div class="fun-activities">
+                    <button class="fun-btn" onclick="generateFunFact()">
+                        <i class="fas fa-surprise"></i>
+                        Get Fun Fact
+                    </button>
+                    <button class="fun-btn" onclick="startDailyChallenge()">
+                        <i class="fas fa-calendar-check"></i>
+                        Daily Challenge
+                    </button>
+                </div>
+                <div id="fun-fact-display" class="fun-fact">
+                    Click "Get Fun Fact" to learn something amazing! 🌟
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Quiz Screen -->
+        <div id="learning-quiz" class="screen">
+            <div class="quiz-header">
+                <button class="back-btn" onclick="backToLearning()">
+                    <i class="fas fa-arrow-left"></i> Back to Learning
+                </button>
+                <h2><i class="fas fa-brain"></i> Learning Activity</h2>
+            </div>
+            <div id="quiz-container" class="quiz-container">
+                <!-- Quiz content will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Cart Section -->
+        <div id="kids-cart-section" class="kids-section">
+            <div class="section-header">
+                <h2><i class="fas fa-shopping-cart"></i> Shopping Cart</h2>
+                <div class="cart-summary-header">
+                    <div class="budget-info">
+                        <strong>Budget: ₹<span id="budget-remaining">1000</span></strong>
+                    </div>
+                    <div class="cart-total-info">
+                        <strong>Total: ₹<span id="cart-total-display">0</span></strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="items-container">
+                <div id="cart-grid" class="items-grid">
+                    <!-- Cart items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Wishlist Section -->
+        <div id="kids-wishlist-section" class="kids-section">
+            <div class="section-header">
+                <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+                <p>Items you'd love to have! Parents can see these requests.</p>
+            </div>
+
+            <div class="items-container">
+                <div id="wishlist-grid" class="items-grid">
+                    <!-- Wishlist items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Section -->
+        <div id="kids-rewards-section" class="kids-section">
+            <div class="section-header">
+                <h2><i class="fas fa-gift"></i> Rewards & Achievements</h2>
+                <p>See your amazing progress and notifications! 🏆</p>
+            </div>
+
+            <!-- Points Summary -->
+            <div class="rewards-summary">
+                <div class="rewards-card">
+                    <div class="rewards-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="rewards-info">
+                        <h3 id="rewards-points-count">0</h3>
+                        <p>Learning Points</p>
+                    </div>
+                </div>
+                
+                <div class="rewards-card">
+                    <div class="rewards-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="rewards-info">
+                        <h3>₹<span id="rewards-budget-amount">1000</span></h3>
+                        <p>Shopping Budget</p>
+                    </div>
+                </div>
+                
+                <div class="rewards-card">
+                    <div class="rewards-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="rewards-info">
+                        <h3>₹<span id="total-converted-money">0</span></h3>
+                        <p>Total Converted</p>
+                    </div>
+                </div>
+                
+                <div class="rewards-card">
+                    <div class="rewards-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="rewards-info">
+                        <h3 id="learning-streak">1</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="notifications-section">
+                <div class="notifications-header">
+                    <h3><i class="fas fa-bell"></i> Recent Notifications</h3>
+                    <div class="notifications-actions">
+                        <button onclick="markAllNotificationsSeen()" class="btn-secondary">
+                            <i class="fas fa-check-double"></i> Mark All Read
+                        </button>
+                        <button onclick="clearAllNotifications()" class="btn-danger">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="notifications-container" class="notifications-container">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Points Conversion Modal -->
+    <div id="points-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exchange-alt"></i> Convert Learning Points</h2>
+                <button class="close-btn" onclick="closePointsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="conversion-info">
+                    <div class="conversion-rate">
+                        <h3>Conversion Rate: 2 Points = ₹1</h3>
+                        <p>Available Points: <span id="available-points">0</span></p>
+                    </div>
+                    
+                    <div class="conversion-input">
+                        <label for="points-to-convert">Points to Convert:</label>
+                        <input type="number" id="points-to-convert" min="2" step="2" 
+                               onchange="updateConversionPreview()" value="2">
+                    </div>
+                    
+                    <div class="conversion-preview">
+                        <p id="conversion-preview">Will add ₹1 to your budget</p>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button onclick="convertPoints()" class="btn-primary">
+                        <i class="fas fa-exchange-alt"></i> Convert Points
+                    </button>
+                    <button onclick="closePointsModal()" class="btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/app.js"></script>
+    <script src="js/learning.js"></script>
+    <script src="js/rewards.js"></script>
+    <script src="js/parent-dashboard.js"></script>
+</body>
+</html>

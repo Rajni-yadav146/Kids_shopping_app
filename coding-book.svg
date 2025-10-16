@@ -1,0 +1,83 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bookGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3F51B5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A237E;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bookGrad)" rx="20"/>
+  
+  <!-- Book -->
+  <g transform="translate(120, 80)">
+    <rect x="0" y="0" width="160" height="200" fill="#FF5722" rx="8" stroke="#D84315" stroke-width="2"/>
+    <rect x="10" y="10" width="140" height="180" fill="#FF8A65" rx="5"/>
+    
+    <!-- Book spine -->
+    <rect x="0" y="0" width="20" height="200" fill="#D84315" rx="8"/>
+    
+    <!-- Title on cover -->
+    <text x="90" y="40" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">CODING</text>
+    <text x="90" y="60" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">FOR KIDS</text>
+    
+    <!-- Computer screen on cover -->
+    <rect x="50" y="80" width="80" height="60" fill="#37474F" rx="5"/>
+    <rect x="55" y="85" width="70" height="45" fill="#000" rx="3"/>
+    
+    <!-- Code on screen -->
+    <text x="60" y="100" font-family="monospace" font-size="8" fill="#4CAF50">function hello() {</text>
+    <text x="65" y="112" font-family="monospace" font-size="8" fill="#FFC107">  print("Hi!");</text>
+    <text x="60" y="124" font-family="monospace" font-size="8" fill="#4CAF50">}</text>
+    
+    <!-- Characters/mascots -->
+    <g transform="translate(40, 150)">
+      <!-- Robot character -->
+      <rect x="0" y="0" width="20" height="25" fill="#90A4AE" rx="3"/>
+      <circle cx="6" cy="8" r="2" fill="#2196F3"/>
+      <circle cx="14" cy="8" r="2" fill="#2196F3"/>
+      <rect x="7" y="12" width="6" height="3" fill="#4CAF50" rx="1"/>
+    </g>
+    
+    <g transform="translate(100, 155)">
+      <!-- Cat character -->
+      <ellipse cx="10" cy="10" rx="8" ry="6" fill="#FF9800"/>
+      <path d="M5 4 L7 0 L9 4 Z" fill="#FF9800"/>
+      <path d="M11 4 L13 0 L15 4 Z" fill="#FF9800"/>
+      <circle cx="7" cy="8" r="1" fill="#000"/>
+      <circle cx="13" cy="8" r="1" fill="#000"/>
+      <path d="M8 10 Q10 12 12 10" stroke="#000" stroke-width="1" fill="none"/>
+    </g>
+  </g>
+  
+  <!-- Floating code elements -->
+  <g transform="translate(50, 60)">
+    <!-- Brackets -->
+    <text x="0" y="0" font-family="monospace" font-size="24" fill="#4CAF50">{</text>
+    <text x="20" y="0" font-family="monospace" font-size="24" fill="#4CAF50">}</text>
+  </g>
+  
+  <g transform="translate(320, 100)">
+    <!-- HTML tags -->
+    <text x="0" y="0" font-family="monospace" font-size="14" fill="#FF5722">&lt;div&gt;</text>
+  </g>
+  
+  <g transform="translate(70, 250)">
+    <!-- Variables -->
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#9C27B0">var x = 10;</text>
+  </g>
+  
+  <g transform="translate(300, 220)">
+    <!-- Function -->
+    <text x="0" y="0" font-family="monospace" font-size="10" fill="#2196F3">if (true) {</text>
+  </g>
+  
+  <!-- Binary background pattern -->
+  <g opacity="0.1">
+    <text x="30" y="30" font-family="monospace" font-size="8" fill="white">1010101</text>
+    <text x="340" y="50" font-family="monospace" font-size="8" fill="white">1100110</text>
+    <text x="20" y="180" font-family="monospace" font-size="8" fill="white">0110100</text>
+    <text x="350" y="260" font-family="monospace" font-size="8" fill="white">1001010</text>
+  </g>
+  
+  <!-- Title -->
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="18" fill="white" text-anchor="middle" font-weight="bold">Coding for Kids Book</text>
+</svg>

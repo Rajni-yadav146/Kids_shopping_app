@@ -1,0 +1,46 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGrad)" rx="20"/>
+  
+  <!-- Board game grid -->
+  <g transform="translate(50, 50)">
+    <rect x="0" y="0" width="300" height="200" fill="#ffffff" rx="10" opacity="0.9"/>
+    
+    <!-- Grid lines -->
+    <g stroke="#2E7D32" stroke-width="2" opacity="0.6">
+      <line x1="75" y1="0" x2="75" y2="200"/>
+      <line x1="150" y1="0" x2="150" y2="200"/>
+      <line x1="225" y1="0" x2="225" y2="200"/>
+      <line x1="0" y1="50" x2="300" y2="50"/>
+      <line x1="0" y1="100" x2="300" y2="100"/>
+      <line x1="0" y1="150" x2="300" y2="150"/>
+    </g>
+    
+    <!-- Math symbols -->
+    <text x="37" y="35" font-family="Arial, sans-serif" font-size="24" fill="#4CAF50" text-anchor="middle">+</text>
+    <text x="112" y="35" font-family="Arial, sans-serif" font-size="24" fill="#FF9800" text-anchor="middle">×</text>
+    <text x="187" y="35" font-family="Arial, sans-serif" font-size="24" fill="#2196F3" text-anchor="middle">÷</text>
+    <text x="262" y="35" font-family="Arial, sans-serif" font-size="24" fill="#E91E63" text-anchor="middle">−</text>
+    
+    <!-- Numbers -->
+    <circle cx="37" cy="85" r="20" fill="#FF5722" opacity="0.8"/>
+    <text x="37" y="93" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">12</text>
+    
+    <circle cx="187" cy="85" r="20" fill="#9C27B0" opacity="0.8"/>
+    <text x="187" y="93" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle" font-weight="bold">8</text>
+    
+    <!-- Game pieces -->
+    <circle cx="112" cy="135" r="15" fill="#FFC107"/>
+    <circle cx="262" cy="135" r="15" fill="#FF5722"/>
+    <circle cx="37" cy="185" r="15" fill="#3F51B5"/>
+    <circle cx="187" cy="185" r="15" fill="#4CAF50"/>
+  </g>
+  
+  <!-- Title -->
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="18" fill="white" text-anchor="middle" font-weight="bold">Math Adventure</text>
+</svg>
